@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — One Sneeze</title>
+<meta name="claude:search" content="The problem, the maths, the sources and the honest limits behind One Sneeze, a student project about germs in classrooms. Explains the Wells-Riley model in four steps, lists where every number comes from, and is frank about what the model cannot tell you and what the AI got wrong.">
+<meta name="description" content="The problem, the maths, the sources and the honest limits behind One Sneeze.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="notice"><strong>A school project, not medical advice.</strong> It is a simple model and has never been tested in a real school.</p>
+
+<div class="wrap">
+  <div class="bar">
+    <a class="logo" href="index.html">One Sneeze</a>
+    <nav>
+      <a href="index.html">Game</a>
+      <a href="check.html">My classroom</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+
+  <main class="screen prose">
+    <h1>About</h1>
+
+    <h2>The problem</h2>
+    <p>Children spend about six hours a day in one room with thirty other people. When somebody comes in with a cold or a flu, the air they breathe out stays in that room. Most schools have no machine moving the air: the only control anybody has is a window handle.</p>
+    <p>Schools know this. What they often do not have is a way to see which change is worth the trouble. Opening a window in January is unpleasant, and an air cleaner costs money. This site tries to put a number on each one, so a school can argue about the right thing.</p>
+
+    <h2>How the maths works</h2>
+    <p>There are seven moves to pick from, and the only difference between the first two is whether the door is open as well. That turns air sloshing in and out of one wall into a draught right through the room.</p>
+    <p>We use the <strong>Wells-Riley model</strong>, which is the standard way to work out the chance of catching an illness from the air in a room. It works in four steps.</p>
+    <ol>
+      <li><strong>Germs build up.</strong> The sick child breathes out germs all day. Fresh air, an air cleaner, dust settling and the virus dying all take them away again. The more of those, the lower the level in the air.</li>
+      <li><strong>Each child breathes some in.</strong> A child sitting still breathes 0.54 cubic metres of air an hour. Multiply that by the germ level, added up over the day, and you get their <em>dose</em>.</li>
+      <li><strong>The dose becomes a chance.</strong> Chance of falling ill = 1 − e<sup>−dose</sup>. A dose of 1 gives about a 63% chance. This is the standard dose-response curve.</li>
+      <li><strong>We run it 1,000 times.</strong> This is the important bit. People differ enormously in how much germ they give off — the measured spread covers more than a thousandfold. So we draw a different sick child each time and run the whole week again.</li>
+    </ol>
+
+    <h2>Why we show a range</h2>
+    <p>Because one number would be a lie. In an ordinary classroom with the windows shut, our model says that in about <strong>4 weeks out of every 10, nobody else catches it at all</strong>. But in about 1 week in 8, half the class or more goes down. The average, around 5 or 6 children, almost never actually happens.</p>
+    <p>That is not a flaw in the model. It is the thing worth knowing. Most of the time a sick child in a classroom is a non-event, and the whole value of opening a window is in the rare bad week. A school that judges a measure by an ordinary week will always conclude it was not needed.</p>
+
+    <h2>Where every number comes from</h2>
+    <p>All of them live in one file, <code>js/numbers.js</code>, each with a comment naming its source. Nothing is invented. Where a number is our own choice rather than a measurement, the file says so.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Number</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
+        <tbody>
+          <tr><td>Germ given off, quiet breathing</td><td>median 0.575 quanta/hour</td><td>Stabile 2021, Table 2</td></tr>
+          <tr><td>Germ given off, talking</td><td>median 2.570 quanta/hour</td><td>Stabile 2021, Table 2</td></tr>
+          <tr><td>Air breathed in, sitting</td><td>0.54 m³/hour</td><td>Stabile 2021</td></tr>
+          <tr><td>Windows shut</td><td>0.2 air changes/hour</td><td>Stabile 2021</td></tr>
+          <tr><td>Windows open</td><td>2.0 air changes/hour</td><td>Stabile 2021</td></tr>
+          <tr><td>Windows <em>and</em> door open</td><td>4.0 air changes/hour</td><td>Stabile 2021</td></tr>
+          <tr><td>Air cleaner</td><td>5.0 equivalent air changes/hour</td><td>CDC “Aim for 5”, sized by EPA</td></tr>
+          <tr><td>Germs settling</td><td>0.24 per hour</td><td>Stabile 2021</td></tr>
+          <tr><td>Virus dying</td><td>0.63 per hour</td><td>Stabile 2021</td></tr>
+          <tr><td>Mask</td><td>cuts the dose 40%</td><td>Stabile 2021</td></tr>
+          <tr><td>Washing hands</td><td>16–21% fewer colds</td><td>CDC Handwashing Facts</td></tr>
+          <tr><td>Desks apart</td><td>no effect</td><td>a result of the model — see below</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Things we got wrong first, and fixed</h2>
+    <h3>The 74% is not about windows</h3>
+    <p>The big Italian study is often quoted as “ventilation cuts risk by 74%”. Read properly, it compared classrooms with a <em>machine</em> moving the air against ordinary classrooms — and those ordinary classrooms were already opening their windows, because that was the rule in Italy at the time. So 74% is the benefit of a ventilation system <strong>over and above</strong> opening windows. It is <strong>not the benefit of opening a window</strong>, and we do not use it as one. We only use it on this page, to show that the effect is real and large in a real school.</p>
+    <h3>Moving the desks apart does nothing here</h3>
+    <p>Three of our six moves made a big difference, two made a small one, and moving the desks apart made exactly none. We left that in rather than quietly fixing it, because it is true and it explains what the model is. Wells-Riley assumes the air in the room is evenly mixed, so a germ breathed out at the front is as likely to reach the back row as the front row. Spacing cannot help against that.</p>
+    <p>In real life distance does help, against the big droplets from a cough or sneeze right next to you. Our model does not cover those at all. So read this as “spacing does not fix the air”, not as “spacing is pointless”.</p>
+
+    <h2>What this model cannot tell you</h2>
+    <ul>
+      <li><strong>It is COVID-19 maths.</strong> The measured germ numbers we could find are for SARS-CoV-2, so that is what we use. The same source gives figures for seasonal flu, and by air flu spreads far less: the paper needed less than 0.1 air changes an hour to hold flu down, against up to 9.5 for COVID-19. A cold is not either of those.</li>
+      <li><strong>Only the first sick child spreads anything.</strong> We follow germs from one child for the week. In real life a child who catches it on Monday can pass it on by Thursday, so real outbreaks can be bigger than ours.</li>
+      <li><strong>The mask number is borrowed.</strong> Our source measured a 40% cut in dose when <em>everybody</em> wore a surgical mask. We apply the same 40% when only the sick child wears one. We could not find a measurement for that exact case, so this one is a guess dressed in a real number, and it may be too generous.</li>
+      <li><strong>The two window figures are one number each for every building and every kind of weather.</strong> Real airflow depends on wind, temperature, which side the windows are on and how far they open. Our source measured anything up to 5 air changes an hour and used both 2.0 and 4.0 in its own worked examples. It names single-sided against cross ventilation as a reason for the difference, but it does not say which number goes with which: giving the higher one to windows-and-door is our choice, not a measurement.</li>
+      <li><strong>The air is treated as one even soup.</strong> No draughts, no corners, no sitting right next to somebody.</li>
+      <li><strong>Nobody is immune, vaccinated or already ill.</strong> Everyone is equally likely to catch it.</li>
+      <li><strong>It has never been tested against a real school.</strong> Not once. The Italian study suggests the direction is right, but we have not checked a single one of our numbers against a real classroom.</li>
+      <li><strong>Buildings are not the only thing.</strong> Who is in the room, who is vaccinated and how ill people are matter at least as much, and none of it is here.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <p>All five were opened and read on 28 December 2026.</p>
+    <ol>
+      <li>Stabile L, Pacitto A, Mikszewski A, Morawska L, Buonanno G (2021). “Ventilation procedures to minimize the airborne transmission of viruses in classrooms.” <em>Building and Environment</em> 202:108042. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8189751/">pmc.ncbi.nlm.nih.gov/articles/PMC8189751</a> — nearly every number in our model.</li>
+      <li>Buonanno G, Ricolfi L, Morawska L, Stabile L (2022). “Increasing ventilation reduces SARS-CoV-2 airborne transmission in schools: a retrospective cohort study in Italy's Marche region.” <em>Frontiers in Public Health</em> 10:1087087. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9787545/">pmc.ncbi.nlm.nih.gov/articles/PMC9787545</a> — 10,441 classrooms, 205,347 students. Risk fell at least 74% with mechanical ventilation.</li>
+      <li>CDC, “Handwashing Facts” (17 April 2024). <a href="https://www.cdc.gov/clean-hands/data-research/facts-stats/">cdc.gov/clean-hands/data-research/facts-stats</a> — “Reduces respiratory illnesses, like colds, in the general population by 16-21%”.</li>
+      <li>CDC NIOSH, “How Much Ventilation Is Enough?” <a href="https://www.cdc.gov/niosh/ventilation/prevention/Aim-for-5.html">cdc.gov/niosh/ventilation/prevention/Aim-for-5.html</a> — the 5 air changes an hour target, and air cleaners counting towards it.</li>
+      <li>EPA, “Guide to Air Cleaners in the Home”. <a href="https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home">epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home</a> — how big an air cleaner a room needs.</li>
+    </ol>
+    <p class="small">The Wells-Riley model itself is from Riley EC, Murphy G and Riley RL (1978), “Airborne spread of measles in a suburban elementary school”, <em>American Journal of Epidemiology</em> 107(5):421–432. We could not open that paper, so we took the equations as they are written out in source 1 above, which is free to read.</p>
+
+    <h2>How AI helped</h2>
+    <p>This was built with Claude Code (Claude Opus 5, by Anthropic). The student chose the problem, the six moves, the design and what the site should be honest about. The AI read the papers, wrote the code and the tests, and drafted these words.</p>
+    <p>The AI also got things wrong that the checks caught. It first took the 74% figure to be the benefit of opening a window, which the paper does not say. It sized the children in fixed pixels, so they piled on top of each other on a phone. And it hid the classroom during the animation, so the first run showed an empty screen.</p>
+    <p class="small">Student: before you hand this in, check your competition's rules on AI, run <code>node --test tests/</code> yourself, and open the five sources above so you can answer questions about them.</p>
+  </main>
+</div>
+
+<footer>
+  <p>Built for HackTheCure. The maths is the Wells-Riley model, with numbers from published studies.</p>
+  <p>Map of the code and how to run it: see the README. AI helped build this.</p>
+</footer>
+</body>
+</html>

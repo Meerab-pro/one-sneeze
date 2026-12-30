@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Sneeze</title>
+<meta name="claude:search" content="A game about how a germ spreads round a school classroom. One child is sick and you pick 3 of 6 moves (open the windows, an air cleaner, washing hands, going home, a mask, spreading the desks), then watch one school week play out in a bright 3D classroom and see how many children stayed healthy. Built on the Wells-Riley model with numbers from published studies.">
+<meta name="description" content="One kid is sick. You have 3 moves. A game about how germs travel round a classroom, built on real published maths.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="notice"><strong>A school project, not medical advice.</strong> It is a simple model and has never been tested in a real school.</p>
+
+<div class="wrap">
+  <div class="bar">
+    <a class="logo" href="index.html">One Sneeze</a>
+    <nav>
+      <a href="index.html" aria-current="page">Game</a>
+      <a href="check.html">My classroom</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+
+  <main>
+    <div class="room" id="bigroom" hidden></div>
+    <!-- 1. the start -->
+    <section class="screen hero" id="start">
+      <h1 class="centre">One kid is sick.<br>You have 3 moves.</h1>
+      <div class="slot" id="slot-start"></div>
+      <div class="actions"><button class="go" id="save" type="button">Save the class</button></div>
+    </section>
+
+    <!-- 2. picking -->
+    <section class="screen" id="pick" hidden>
+      <h2 class="centre">Pick your 3 moves</h2>
+      <div class="moves" id="moves"></div>
+      <p class="counter" id="counter"></p>
+      <div class="actions"><button class="go" id="play" type="button" disabled>Play the week</button></div>
+    </section>
+
+    <!-- 3. the week -->
+    <section class="screen" id="week" hidden>
+      <h2 class="centre">One school week</h2>
+      <p class="lead centre">The orange dots are germs in the air.</p>
+      <div class="slot" id="slot-week"></div>
+      <div class="actions"><button class="plain" id="skip" type="button">Skip to the end</button></div>
+    </section>
+
+    <!-- 4. the result -->
+    <section class="screen" id="result" hidden>
+      <div class="centre">
+        <p class="big good" id="score"></p>
+        <p class="lead centre" id="scoreline"></p>
+        <p class="centre" id="verdict"></p>
+        <p class="small centre" id="chosen"></p>
+      </div>
+      <div class="compare">
+        <div class="card">
+          <h3 id="yours-title"></h3>
+          <div class="room mini" id="miniyours"></div>
+          <p id="yours-sub"></p>
+        </div>
+        <div class="card">
+          <h3 id="none-title"></h3>
+          <div class="room mini" id="minenone"></div>
+          <p id="none-sub"></p>
+        </div>
+      </div>
+      <p class="small" id="spread"></p>
+      <p class="small" id="note"></p>
+      <div class="actions">
+        <button class="go" id="again" type="button">Try 3 other moves</button>
+        <a class="plain" href="check.html">Check my classroom</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>Built for HackTheCure. The maths is the Wells-Riley model, with numbers from published studies.</p>
+  <p><a href="about.html">How it works, sources and limits</a> · AI helped build this.</p>
+</footer>
+
+<script src="js/numbers.js"></script>
+<script src="js/model.js"></script>
+<script src="js/classroom.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

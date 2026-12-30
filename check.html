@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check my classroom — One Sneeze</title>
+<meta name="claude:search" content="A tool that works out how far a germ would spread in your own classroom. Put in the room size, number of children, hours a day, whether the windows are open and whether there is an air cleaner, and it shows how many children are likely to catch it in a week and the one change that would help most, as a before and after chart.">
+<meta name="description" content="Put in your own classroom and see how many children are likely to catch a germ in a week, and the one change that helps most.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<p class="notice"><strong>A school project, not medical advice.</strong> It is a simple model and has never been tested in a real school.</p>
+
+<div class="wrap">
+  <div class="bar">
+    <a class="logo" href="index.html">One Sneeze</a>
+    <nav>
+      <a href="index.html">Game</a>
+      <a href="check.html" aria-current="page">My classroom</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+
+  <main class="screen">
+    <h1 class="centre">Check my classroom</h1>
+    <p class="lead centre">If one child came in with a germ, how far would it get in a week?</p>
+
+    <form class="form" id="form" style="margin-top:28px">
+      <div class="field">
+        <label for="area">Room size (floor, in square metres)</label>
+        <input type="number" id="area" min="10" max="400" step="1" value="50" inputmode="numeric">
+        <p class="small">A normal classroom is about 50. Pace it out: roughly 8 steps by 8 steps.</p>
+      </div>
+      <div class="field">
+        <label for="children">How many children</label>
+        <input type="number" id="children" min="2" max="60" step="1" value="24" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="hours">Hours in the room each day</label>
+        <input type="number" id="hours" min="1" max="10" step="0.5" value="5" inputmode="decimal">
+      </div>
+      <fieldset class="field">
+        <legend>Windows</legend>
+        <div class="pair trio">
+          <label><input type="radio" name="windows" value="shut" checked><span>Shut</span></label>
+          <label><input type="radio" name="windows" value="open"><span>Open</span></label>
+          <label><input type="radio" name="windows" value="door"><span>Open, plus the door</span></label>
+        </div>
+        <p class="small">Opening the door as well makes a draught right through the room, which moves about twice as much air.</p>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Air cleaner</legend>
+        <div class="pair">
+          <label><input type="radio" name="cleaner" value="no" checked><span>None</span></label>
+          <label><input type="radio" name="cleaner" value="yes"><span>Yes, one</span></label>
+        </div>
+      </fieldset>
+      <div class="actions"><button class="go" type="submit">Check my classroom</button></div>
+    </form>
+
+    <section id="answer" hidden style="margin-top:40px">
+      <div class="cardwhite">
+        <h2>In one school week</h2>
+        <p class="big bad" id="now"></p>
+        <p class="lead" id="nowline"></p>
+        <div class="dots" id="nowdots" aria-hidden="true"></div>
+        <p class="small" id="range"></p>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2>The one change that helps most</h2>
+        <p class="lead" id="bestname" style="color:var(--ink);font-weight:600"></p>
+        <div class="bars">
+          <div class="barrow"><b>Now</b><div class="bartrack"><div class="barfill" id="barnow"></div><span class="barnum" id="numnow"></span></div></div>
+          <div class="barrow"><b>After</b><div class="bartrack"><div class="barfill good" id="barafter"></div><span class="barnum" id="numafter"></span></div></div>
+        </div>
+        <p class="small" id="bestline" style="margin-top:14px"></p>
+      </div>
+
+      <div class="cardwhite" style="margin-top:18px">
+        <h3>Everything else, in order</h3>
+        <div class="scroll" style="margin-top:10px">
+          <table>
+            <thead><tr><th scope="col">Change</th><th scope="col">Children ill in a week</th><th scope="col">Saves</th></tr></thead>
+            <tbody id="rest"></tbody>
+          </table>
+        </div>
+        <p class="small" id="restnote" style="margin-top:12px"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>Built for HackTheCure. The maths is the Wells-Riley model, with numbers from published studies.</p>
+  <p><a href="about.html">How it works, sources and limits</a> · AI helped build this.</p>
+</footer>
+
+<script src="js/numbers.js"></script>
+<script src="js/model.js"></script>
+<script src="js/check.js"></script>
+</body>
+</html>
